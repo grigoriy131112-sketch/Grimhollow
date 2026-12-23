@@ -20,20 +20,13 @@ docker run -d --name grimhollow -p 3001:3001 \
 Open <http://localhost:3001>. The `grimhollow-data` volume keeps the SQLite world
 across restarts and upgrades.
 
-To put it on the public internet (a real URL that lives independently of any
-sandbox), two ready-to-use configs are included:
+The static client is published to GitHub Pages by
+`.github/workflows/pages.yml` — that address is free and never sleeps.
 
-- **Render** — push to GitHub, then *New +* → *Blueprint* → pick this repo
-  (`render.yaml`). The free plan needs no card; note it has an ephemeral disk, so
-  the world resets on redeploy. Uncomment the `disk` block in `render.yaml` and
-  switch to a paid plan to keep progress.
-- **Fly.io** — `fly launch --no-deploy --copy-config --name grimhollow`,
-  `fly volumes create grimhollow_data --size 1`, `fly deploy` (`fly.toml`). Fly
-  gives the app a persistent volume, so heroes survive restarts.
-
-Any other Docker host (Railway, Koyeb, a VPS, `docker compose` on your own
-machine) works the same way: run the image, mount a volume at `/data`, point the
-health check at `/api/health`.
+The server part (API + SQLite) is not tied to any paid platform: run it
+locally with Docker (above) or on your own machine. Free tiers of Render,
+Fly.io, Railway and Koyeb are deliberately not used: they sleep, wipe the
+disk, or require a card, so the world would be lost.
 
 ## Run it anywhere (no sandbox needed)
 
